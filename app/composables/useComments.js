@@ -9,6 +9,7 @@ export const useComments = () => {
     const {
       delayMs = DEFAULT_DELAY_MS,
       forceError = false,
+      fetchFn = $fetch,
     } = options
 
     await sleep(delayMs)
@@ -20,7 +21,7 @@ export const useComments = () => {
     let allComments
 
     try {
-      allComments = await $fetch("/api/comments.json")
+      allComments = await fetchFn("/api/comments.json")
     } catch (err) {
       console.error(`Connection error during comments loading: ${err}`) // could be a custom logger instead
 
