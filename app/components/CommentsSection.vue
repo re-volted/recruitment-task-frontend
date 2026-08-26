@@ -37,9 +37,38 @@ watch(() => props.photoId, loadComments, { immediate: true })
   <section class="bg-white border border-dashed border-gray-300 rounded-xl p-6 sm:p-8">
     <h2 class="text-lg font-semibold mb-4 mt-0">
       Komentarze
+      <span v-if="!isLoading && !error"> ({{ sortedComments.length }})</span>
     </h2>
 
-    <ul class="space-y-4">
+    <!-- Loading state -->
+    <ul v-if="isLoading" class="space-y-4">
+      <li v-for="n in 3" :key="n" class="flex gap-3 animate-pulse">
+        <div class="w-10 h-10 rounded-full bg-gray-200 shrink-0" />
+
+        <div class="flex-1 space-y-2 py-1">
+          <div class="h-3 bg-gray-200 rounded w-1/4" />
+          <div class="h-3 bg-gray-200 rounded w-3/4" />
+        </div>
+      </li>
+    </ul>
+
+    <!-- Error state -->
+    <div v-else-if="error" class="text-center py-4">
+      <p class="text-red-600 mb-3">{{ error }}</p>
+
+      <button class="px-4 py-2 text-sm font-medium rounded-lg border border-gray-300 hover:bg-gray-50 transition-colors"
+        @click="loadComments">
+        Spróbuj ponownie
+      </button>
+    </div>
+
+    <!-- Empty state -->
+    <p v-else-if="!sortedComments.length" class="text-gray-500 text-center py-4 m-0">
+      Nikt jeszcze nie skomentował tego zdjęcia. Bądź pierwszy!
+    </p>
+
+    <!-- Comments list -->
+    <ul v-else class="space-y-4">
       <li v-for="comment in sortedComments" :key="comment.id"
         class="pb-4 border-b last-of-type:pb-0 last-of-type:border-0">
         {{ comment }}
