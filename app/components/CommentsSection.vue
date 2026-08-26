@@ -1,5 +1,6 @@
 <script setup>
 import { useComments } from '~/composables/useComments'
+import { formatDate } from '~/utils/format'
 
 const props = defineProps({
   photoId: {
@@ -79,7 +80,7 @@ watch(() => props.photoId, loadComments, { immediate: true })
             <span class="font-medium text-sm">{{ comment.author }}</span>
 
             <time :datetime="comment.createdAt" class="text-xs text-gray-400">
-              {{ comment.createdAt }}
+              {{ formatDate(comment.createdAt) }}
             </time>
           </div>
 
