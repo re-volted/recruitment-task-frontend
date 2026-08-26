@@ -41,7 +41,7 @@ watch(() => props.photoId, loadComments, { immediate: true })
     </h2>
 
     <!-- Loading state -->
-    <ul v-if="isLoading" class="space-y-4">
+    <ul v-if="isLoading" class="space-y-4" aria-busy="true" aria-label="Ładowanie komentarzy">
       <li v-for="n in 3" :key="n" class="flex gap-3 animate-pulse">
         <div class="w-10 h-10 rounded-full bg-gray-200 shrink-0" />
 
