@@ -83,16 +83,16 @@ watch(() => props.photoId, loadComments, { immediate: true })
         <img :src="comment.avatar" :alt="comment.author" class="w-10 h-10 rounded-full shrink-0 object-cover"
           loading="lazy">
 
-        <div>
-          <div class="flex items-baseline gap-2">
-            <span class="font-medium text-sm">{{ comment.author }}</span>
+        <div class="flex flex-col gap-y-1 sm:gap-y-0.5">
+          <div class="flex gap-2 items-baseline justify-between sm:justify-start">
+            <span class="font-medium text-xs sm:text-sm">{{ comment.author }}</span>
 
             <time :datetime="comment.createdAt" class="text-xs text-gray-400">
               {{ formatDate(comment.createdAt) }}
             </time>
           </div>
 
-          <p class="text-sm text-gray-700 mt-0.5">{{ comment.content }}</p>
+          <p class="text-sm text-gray-700">{{ comment.content }}</p>
         </div>
       </li>
     </ul>
