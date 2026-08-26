@@ -1,5 +1,6 @@
 <script setup>
 import { useComments } from '~/composables/useComments'
+import { CommentsApiError } from '~/types/comments'
 import { formatDate } from '~/utils/format'
 
 const props = defineProps({
@@ -23,9 +24,15 @@ async function loadComments() {
   isLoading.value = true
   error.value = null
   try {
-    comments.value = await fetchComments(props.photoId)
+    comments.value = await fetchComments(
+      props.photoId,
+      // { delayMs: 0, forceError: true } // uncomment to remove additional delay or force an error
+    )
   } catch (err) {
-    error.value = 'Coś poszło nie tak. Spróbuj ponownie.'
+    if (err)
+      error.value = err instanceof CommentsApiError
+        ? err.message
+        : 'Coś poszło nie tak. Spróbuj ponownie.'
   } finally {
     isLoading.value = false
   }
