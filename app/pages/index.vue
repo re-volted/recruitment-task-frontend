@@ -15,7 +15,7 @@ const exampleComment = `{
 </script>
 
 <template>
-  <article class="max-w-3xl mx-auto">
+  <article class="max-w-4xl mx-auto">
     <header class="mb-10">
       <h1 class="text-3xl sm:text-4xl font-bold mb-3">Zadanie rekrutacyjne</h1>
       <p class="text-gray-500 text-lg">
@@ -46,22 +46,16 @@ const exampleComment = `{
         <li class="flex flex-col gap-1 p-4 bg-gray-50 border border-gray-200 rounded-lg">
           <div class="flex items-baseline gap-2 flex-wrap">
             <strong class="text-gray-800">Zdjęcie 1</strong>
-            <NuxtLink
-              to="/photo/1"
-              class="text-blue-600 hover:underline font-mono text-sm"
-            >
+            <NuxtLink to="/photo/1" class="text-blue-600 hover:underline font-mono text-sm">
               /photo/1
             </NuxtLink>
           </div>
-
         </li>
+
         <li class="flex flex-col gap-1 p-4 bg-gray-50 border border-gray-200 rounded-lg">
           <div class="flex items-baseline gap-2 flex-wrap">
             <strong class="text-gray-800">Zdjęcie 2</strong>
-            <NuxtLink
-              to="/photo/2"
-              class="text-blue-600 hover:underline font-mono text-sm"
-            >
+            <NuxtLink to="/photo/2" class="text-blue-600 hover:underline font-mono text-sm">
               /photo/2
             </NuxtLink>
           </div>
@@ -72,6 +66,7 @@ const exampleComment = `{
     <!-- Co zrobić -->
     <section class="bg-white border border-gray-200 rounded-xl p-6 mb-6 shadow-sm">
       <h2 class="text-xl font-semibold mt-0 mb-3">Co musisz zrobić</h2>
+
       <ol class="list-decimal list-inside text-gray-700 space-y-1.5 m-0">
         <li>
           Na stronie wybranego zdjęcia
@@ -95,13 +90,17 @@ const exampleComment = `{
       <p class="text-gray-700 m-0 mb-2">
         Komentarze dostępne są jako statyczny plik JSON pod ścieżką:
       </p>
+
       <p class="m-0 mb-4">
         <code class="bg-gray-900 text-gray-100 px-2 py-1 rounded text-sm font-mono">
           GET /api/comments.json
         </code>
       </p>
+
       <p class="text-gray-700 m-0 mb-2">Struktura pojedynczego komentarza:</p>
-      <pre class="bg-gray-900 text-gray-100 p-4 rounded-lg overflow-x-auto text-sm leading-relaxed m-0 font-mono"><code>{{ exampleComment }}</code></pre>
+      <pre class="bg-gray-900 text-gray-100 p-4 rounded-lg overflow-x-auto text-sm leading-relaxed m-0 font-mono">
+        <code>{{ exampleComment }}</code>
+      </pre>
     </section>
   </article>
 </template>
