@@ -14,6 +14,10 @@ const comments = ref([])
 const isLoading = ref(true)
 const error = ref(null)
 
+const sortedComments = computed(() =>
+  [...comments.value].sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt))
+)
+
 async function loadComments() {
   isLoading.value = true
   error.value = null
@@ -36,7 +40,8 @@ watch(() => props.photoId, loadComments, { immediate: true })
     </h2>
 
     <ul class="space-y-4">
-      <li v-for="comment in comments" :key="comment.id" class="pb-4 border-b last-of-type:pb-0 last-of-type:border-0">
+      <li v-for="comment in sortedComments" :key="comment.id"
+        class="pb-4 border-b last-of-type:pb-0 last-of-type:border-0">
         {{ comment }}
       </li>
     </ul>
