@@ -70,8 +70,21 @@ watch(() => props.photoId, loadComments, { immediate: true })
     <!-- Comments list -->
     <ul v-else class="space-y-4">
       <li v-for="comment in sortedComments" :key="comment.id"
-        class="pb-4 border-b last-of-type:pb-0 last-of-type:border-0">
-        {{ comment }}
+        class="flex gap-3 pb-4 border-b last-of-type:pb-0 last-of-type:border-0">
+        <img :src="comment.avatar" :alt="comment.author" class="w-10 h-10 rounded-full shrink-0 object-cover"
+          loading="lazy">
+
+        <div>
+          <div class="flex items-baseline gap-2">
+            <span class="font-medium text-sm">{{ comment.author }}</span>
+
+            <time :datetime="comment.createdAt" class="text-xs text-gray-400">
+              {{ comment.createdAt }}
+            </time>
+          </div>
+
+          <p class="text-sm text-gray-700 mt-0.5">{{ comment.content }}</p>
+        </div>
       </li>
     </ul>
   </section>
