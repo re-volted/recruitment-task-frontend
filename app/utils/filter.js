@@ -1,0 +1,1 @@
+export const filterByPhotoId = (comments, photoId) => comments.filter((comment) => String(comment.photoId) === String(photoId))
