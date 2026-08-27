@@ -1,45 +1,29 @@
-import { sleep } from '~/utils/misc'
-import { CommentsApiError } from '~/types/comments'
+import { computed, toValue } from 'vue'
+import { createSimulatedFetch } from '~/utils/fetch'
+import { filterByPhotoId } from '~/utils/filter'
 
-const DEFAULT_DELAY_MS = 1000 // if it was a regular constant, should be placed in `constants` directory, but in this dummy case can be kept here
+export const createUseComments = (useFetchImpl) => {
+  return (photoId, options = {}) => {
+    const { data: allComments, status, error, refresh } = useFetchImpl('/api/comments.json', {
+      key: 'comments',
+      $fetch: createSimulatedFetch(options),
+      server: false, // lets Nuxt read files in /public instead of forcing to use server - necessary for support local json by useFetch
+      default: () => []
+    })
 
-export const useComments = () => {
-
-  const fetchComments = async (photoId, options = {}) => {
-    const {
-      delayMs = DEFAULT_DELAY_MS,
-      forceError = false,
-      fetchFn = $fetch,
-    } = options
-
-    await sleep(delayMs)
-
-    if (forceError) {
-      throw new CommentsApiError('Nie udało się pobrać komentarzy. Spróbuj ponownie.')
-    }
-
-    let allComments
-
-    try {
-      allComments = await fetchFn("/api/comments.json")
-    } catch (err) {
-      console.error(`Connection error during comments loading: ${err}`) // could be a custom logger instead
-
-      throw new CommentsApiError("Błąd połączenia podczas pobierania komentarzy.")
-    }
-
-    if (!Array.isArray(allComments)) {
-      console.error(`Incorrect comments data format: ${allComments}`) // could be a custom logger instead
-
-      throw new CommentsApiError("Nieprawidłowy format komentarzy.")
-    }
-
-    return allComments.filter(
-      (comment) => String(comment.photoId) === String(photoId),
+    const comments = computed(() =>
+      filterByPhotoId(allComments.value, toValue(photoId))
     )
-  }
 
-  return {
-    fetchComments,
+    const sortedComments = computed(() =>
+      [...comments.value].sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt))
+    )
+
+    // due to `server: false` there's a delay before fetching and native pending state is initially false
+    const pending = computed(() => status.value === 'idle' || status.value === 'pending')
+
+    return { comments, sortedComments, pending, error, refresh }
   }
 }
+
+export const useComments = (photoId, options = {}) => createUseComments(useFetch)(photoId, options)

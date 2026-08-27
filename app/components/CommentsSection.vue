@@ -1,6 +1,5 @@
 <script setup>
 import { useComments } from '~/composables/useComments'
-import { CommentsApiError } from '~/types/comments'
 import { formatDate } from '~/utils/format'
 
 const props = defineProps({
@@ -10,46 +9,21 @@ const props = defineProps({
   }
 })
 
-const { fetchComments } = useComments()
-
-const comments = ref([])
-const isLoading = ref(true)
-const error = ref(null)
-
-const sortedComments = computed(() =>
-  [...comments.value].sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt))
+const { sortedComments, pending, error, refresh: loadComments } = useComments(
+  () => props.photoId,
+  // { delayMs: 0, forceError: true }, // uncomment to remove additional delay or force an error
 )
-
-async function loadComments() {
-  isLoading.value = true
-  error.value = null
-  try {
-    comments.value = await fetchComments(
-      props.photoId,
-      // { delayMs: 0, forceError: true } // uncomment to remove additional delay or force an error
-    )
-  } catch (err) {
-    if (err)
-      error.value = err instanceof CommentsApiError
-        ? err.message
-        : 'Coś poszło nie tak. Spróbuj ponownie.'
-  } finally {
-    isLoading.value = false
-  }
-}
-
-watch(() => props.photoId, loadComments, { immediate: true })
 </script>
 
 <template>
   <section class="bg-white border border-dashed border-gray-300 rounded-xl p-6 sm:p-8">
     <h2 class="text-lg font-semibold mb-4 mt-0">
       Komentarze
-      <span v-if="!isLoading && !error"> ({{ sortedComments.length }})</span>
+      <span v-if="!pending && !error"> ({{ sortedComments.length }})</span>
     </h2>
 
     <!-- Loading state -->
-    <ul v-if="isLoading" class="space-y-4" aria-busy="true" aria-label="Ładowanie komentarzy">
+    <ul v-if="pending" class="space-y-4" aria-busy="true" aria-label="Ładowanie komentarzy">
       <li v-for="n in 3" :key="n"
         class="flex gap-3 animate-pulse pb-4 border-b last-of-type:pb-0 last-of-type:border-0">
         <div class="w-10 h-10 rounded-full bg-gray-200 shrink-0" />
@@ -63,7 +37,7 @@ watch(() => props.photoId, loadComments, { immediate: true })
 
     <!-- Error state -->
     <div v-else-if="error" class="text-center py-4">
-      <p class="text-red-600 mb-3">{{ error }}</p>
+      <p class="text-red-600 mb-3">{{ error?.message || 'Coś poszło nie tak. Spróbuj ponownie.' }}</p>
 
       <button class="px-4 py-2 text-sm font-medium rounded-lg border border-gray-300 hover:bg-gray-50 transition-colors"
         @click="loadComments">

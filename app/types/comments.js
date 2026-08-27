@@ -1,4 +1,4 @@
-// Custom error thrown by fetchComments in order to catch it in CommentsSection and handle properly on UI
+// Custom error thrown by createSimulatedFetch for testing purposes
 export class CommentsApiError extends Error {
   constructor(message, options) {
     super(message, options)
